@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Кейс — AI-агент для отчётов по транспортным данным</title>
+<link href="../assets/style.css?v=202608281556" rel="stylesheet"/>
+</head>
+<body class="case-page">
+<nav>
+<a class="nav-brand" data-back="" href="../development/">← Назад</a>
+<ul class="nav-links">
+<li><a href="../">Максим Писаренков</a></li>
+</ul>
+</nav>
+<section id="ai">
+<div class="wrap">
+<div class="sec-head">
+<span class="sec-tag">Разработка и AI</span>
+<div class="sec-line"></div>
+</div>
+<div class="ai-lede">
+<div class="ai-badge">Следующий этап платформы · Claude Haiku 4.5 · ИИ-агент</div>
+<h2>AI-ассистент для транспортных данных</h2>
+<p>Отчёты — это часы ручной работы: данные лежат в разных базах, каждый формат собирается заново.<br/>Идея модуля — описать нужный отчёт обычным текстом и получить готовый Excel-файл.<br/>Прототип уже собран и подключён к реальным данным платформы; сейчас — этап доводки до рабочей версии.</p>
+</div>
+<div class="ai-stage">
+<span class="stage-step"><span class="st-check">✓</span> Концепция</span>
+<span class="stage-sep">·</span>
+<span class="stage-step"><span class="st-check">✓</span> Прототип</span>
+<span class="stage-sep">·</span>
+<span class="stage-step now"><span class="st-dot"></span> Рабочая версия</span>
+<span class="stage-sep">·</span>
+<span class="stage-step">Внедрение</span>
+</div>
+<p class="ai-pause">Прототип <strong>поставлен на паузу</strong>: на текущем этапе задачу закрывает классический конструктор отчётов. Наработки сохранены и готовы к возврату в работу без переделок.</p>
+<div class="sub-head">Что уже собрано</div>
+<div class="built-list">
+<div class="built-item"><span class="bi-check">✓</span><span>Серверная часть, подключённая к трём базам данных платформы</span></div>
+<div class="built-item"><span class="bi-check">✓</span><span>8 инструментов выборки данных — рабочие запросы по самосвалам, ремонтам и геозонам</span></div>
+<div class="built-item"><span class="bi-check">✓</span><span>Диалоговый чат с ответом в реальном времени</span></div>
+<div class="built-item"><span class="bi-check">✓</span><span>Интерфейс, встроенный в платформу</span></div>
+</div>
+<div class="sub-head">Почему так спроектировано</div>
+<div class="market-grid">
+<div class="mkt-card">
+<div class="mkt-ico">📈</div>
+<div class="mkt-stat">Накопительный эффект</div>
+<div class="mkt-name">Чем больше источников — тем полезнее</div>
+<div class="mkt-text">Каждый новый источник данных подключается отдельно и сразу комбинируется со всеми остальными. Пять источников дают не пять, а десятки вариантов отчётов; добавить новый — пара часов работы.</div>
+</div>
+<div class="mkt-card">
+<div class="mkt-ico">💰</div>
+<div class="mkt-stat">~300 ₽/мес</div>
+<div class="mkt-name">Оплата только за использование</div>
+<div class="mkt-text">Без подписки и фиксированных платежей: при двадцати отчётах в день расходы на ИИ — около 300 рублей в месяц. Платим строго за то, что реально запрошено.</div>
+</div>
+<div class="mkt-card">
+<div class="mkt-ico">🔒</div>
+<div class="mkt-stat">Только чтение</div>
+<div class="mkt-name">Безопасность данных</div>
+<div class="mkt-text">ИИ не имеет прямого доступа к базам — только заранее заданные выборки на чтение, без возможности что-либо изменить. Все запросы фиксируются в журнале.</div>
+</div>
+</div>
+<div class="sub-head">Технологический выбор</div>
+<p class="ai-note">Технологии подобраны под задачу — управляемость, прозрачная стоимость и быстрая интеграция с данными платформы.</p>
+<div class="tech-chips">
+<div class="chip"><div class="dot" style="background:#58a6ff"></div>Claude Haiku 4.5</div>
+<div class="chip"><div class="dot" style="background:#3fb950"></div>Vercel AI SDK v6</div>
+<div class="chip"><div class="dot" style="background:#d29922"></div>Tool Use / Function Calling</div>
+<div class="chip"><div class="dot" style="background:#bc8cff"></div>Prompt caching</div>
+<div class="chip"><div class="dot" style="background:#8b949e"></div>PostgreSQL 16/17 · SQLite</div>
+<div class="chip"><div class="dot" style="background:#8b949e"></div>SSE-стриминг</div>
+<div class="chip"><div class="dot" style="background:#8b949e"></div>React (useChat)</div>
+</div>
+<div class="sub-head">Направления развития</div>
+<div class="vision-list">
+<div class="vis-item">
+<div class="vis-num">01</div>
+<div>
+<div class="vis-t">Автоматические ежедневные сводки</div>
+<div class="vis-d">Утренний отчёт по каждому объекту без ручного запроса — система сама формирует сводку по ключевым показателям смены</div>
+</div>
+</div>
+<div class="vis-item">
+<div class="vis-num">02</div>
+<div>
+<div class="vis-t">Расширение источников данных</div>
+<div class="vis-d">Топливо, ТО, графики работ, материалы — единый аналитический помощник по всей логистике объекта</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<footer>
+<div class="foot-name">Максим Писаренков</div>
+<div class="foot-sub">
+<a href="mailto:pisarenkovmaxim@gmail.com">pisarenkovmaxim@gmail.com</a> ·
+    <a href="../">все кейсы и резюме</a>
+</div>
+</footer>
+<script src="../assets/app.js?v=202608281556"></script>
+</body>
+</html>

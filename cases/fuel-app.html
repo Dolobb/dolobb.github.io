@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Кейс — Приложение выдачи топлива: офлайн-first на планшетах</title>
+<link href="../assets/style.css?v=202608281556" rel="stylesheet"/>
+</head>
+<body class="case-page">
+<nav>
+<a class="nav-brand" data-back="" href="../development/">← Назад</a>
+<ul class="nav-links">
+<li><a href="../">Максим Писаренков</a></li>
+</ul>
+</nav>
+<section id="fuel">
+<div class="wrap">
+<div class="sec-head">
+<span class="sec-tag">Разработка и AI</span>
+<div class="sec-line"></div>
+</div>
+<h2>Приложение выдачи топлива — от кликабельного прототипа до APK на планшете</h2>
+<p style="color:var(--muted);margin:.65rem 0 0;font-size:.95rem">
+    Мобильное приложение для водителей автотопливозаправщика · Android-планшеты · работает без связи
+  </p>
+<div class="ctx-note">
+    Топливо выдают <strong>там, где нет интернета</strong> — на карьерах и стройплощадках.
+    Поэтому приложение спроектировано офлайн-first: все операции пишутся в локальную базу
+    и уходят на сервер сами, когда связь появляется. Водитель не ждёт сети и не теряет данные.
+  </div>
+<div class="metrics-row">
+<div class="metric">
+<div class="metric-val blue">8</div>
+<div class="metric-lbl">экранов в прототипе</div>
+<div class="metric-sub">полный цикл смены</div>
+</div>
+<div class="metric">
+<div class="metric-val green">31</div>
+<div class="metric-lbl">тест синхронизации</div>
+<div class="metric-sub">включая обрывы и дубли</div>
+</div>
+<div class="metric">
+<div class="metric-val orange">2 тыс.+</div>
+<div class="metric-lbl">единиц техники</div>
+<div class="metric-sub">в офлайн-справочнике</div>
+</div>
+<div class="metric">
+<div class="metric-val purple">APK</div>
+<div class="metric-lbl">собран и протестирован</div>
+<div class="metric-sub">на реальном планшете</div>
+</div>
+</div>
+<div class="sub-head">Как устроено</div>
+<div class="how-box">
+<div class="how-row">
+<div class="how-step">1. Операция на планшете</div>
+<span class="how-arr">→</span>
+<div class="how-step">2. Локальная база SQLite</div>
+<span class="how-arr">→</span>
+<div class="how-step">3. Очередь на отправку</div>
+<span class="how-arr">→</span>
+<div class="how-step last">4. Сервер, когда есть связь</div>
+<div class="how-tools">
+        Экран никогда не ждёт сеть: запись считается сохранённой в момент подтверждения на планшете.
+        Отдельная очередь — под фотографии накладных, они тяжелее и догружаются независимо от самих операций.
+      </div>
+</div>
+</div>
+<div class="built-list">
+<div class="built-item"><span class="bi-check">✓</span><span><strong style="color:var(--text)">Офлайн-first</strong> — полный цикл смены работает без единого запроса в сеть</span></div>
+<div class="built-item"><span class="bi-check">✓</span><span><strong style="color:var(--text)">Очередь операций</strong> — отправка с повторами, устойчивая к обрыву связи посреди передачи</span></div>
+<div class="built-item"><span class="bi-check">✓</span><span><strong style="color:var(--text)">Отдельная очередь фото</strong> — накладные догружаются независимо, не блокируя операции</span></div>
+<div class="built-item"><span class="bi-check">✓</span><span><strong style="color:var(--text)">Справочник на борту</strong> — Техника и организации доступны офлайн</span></div>
+<div class="built-item"><span class="bi-check">✓</span><span><strong style="color:var(--text)">Остаток считается сам</strong> — от объёма в цистерне вычитается каждая выдача</span></div>
+<div class="built-item"><span class="bi-check">✓</span><span><strong style="color:var(--text)">Свой бэкенд</strong> — отдельный сервер с базой, HTTPS и автоперезапуском процессов</span></div>
+</div>
+
+<div class="sub-head">Что было сложным</div>
+<div class="pot-list">
+<div class="pot-item">
+<div class="pot-num">01</div>
+<div>
+<div class="pot-title">Синхронизация</div>
+<div class="pot-desc">Офлайн-приложение ломается не на экранах, а на пограничных случаях: операция ушла дважды, связь оборвалась в середине загрузки фото, одно повреждённое событие роняет весь пакет. Ядро синхронизации закрыто <strong>31 автотестом</strong> — отдельно на каждый такой сценарий.</div>
+</div>
+</div>
+<div class="pot-item">
+<div class="pot-num">02</div>
+<div>
+<div class="pot-title">Тест на живом устройстве вместо симулятора</div>
+<div class="pot-desc">Собранный APK прогонялся на настоящем планшете. Нашлось <strong>10 проблем</strong> — от поля ввода, где шрифт не помещался в контейнер, до неверной подписи ошибок сети. <strong>9 исправлено</strong> в следующей сборке. Проверка на устройстве дала больше, чем весь предыдущий прогон в эмуляторе.</div>
+</div>
+</div>
+</div>
+
+<div class="sub-head">Путь проекта</div>
+<div class="ai-stage">
+<span class="stage-step"><span class="st-check">✓</span> Прототип</span>
+<span class="stage-sep">·</span>
+<span class="stage-step"><span class="st-check">✓</span> Бэкенд на сервере</span>
+<span class="stage-sep">·</span>
+<span class="stage-step"><span class="st-check">✓</span> Приложение</span>
+<span class="stage-sep">·</span>
+<span class="stage-step"><span class="st-check">✓</span> Сборка APK</span>
+<span class="stage-sep">·</span>
+<span class="stage-step"><span class="st-check">✓</span> Тест на планшете</span>
+<span class="stage-sep">·</span>
+<span class="stage-step now"><span class="st-dot"></span> Пилот</span>
+</div>
+
+<div class="sub-head">Технологии</div>
+<p class="ai-note">Мобильная часть, сервер и инфраструктура — всё делалось самостоятельно, включая настройку боевого сервера.</p>
+<div class="tech-chips">
+<div class="chip"><div class="dot" style="background:#58a6ff"></div>React Native · Expo</div>
+<div class="chip"><div class="dot" style="background:#3fb950"></div>TypeScript</div>
+<div class="chip"><div class="dot" style="background:#d29922"></div>SQLite на устройстве</div>
+<div class="chip"><div class="dot" style="background:#bc8cff"></div>Node.js · Express</div>
+<div class="chip"><div class="dot" style="background:#f85149"></div>PostgreSQL</div>
+<div class="chip"><div class="dot" style="background:#8b949e"></div>Nginx · HTTPS</div>
+<div class="chip"><div class="dot" style="background:#8b949e"></div>EAS Build · APK</div>
+<div class="chip"><div class="dot" style="background:#8b949e"></div>Автотесты</div>
+</div>
+
+<div class="sub-head">Что стоит за этим кейсом</div>
+<div class="vision-list">
+<div class="vis-item">
+<div class="vis-num">01</div>
+<div>
+<div class="vis-t">Сначала прототип, потом код</div>
+<div class="vis-d">Логику смены проверили на кликабельном прототипе до первой строчки приложения — дешевле переставить экран, чем переписать реализацию</div>
+</div>
+</div>
+<div class="vis-item">
+<div class="vis-num">02</div>
+<div>
+<div class="vis-t">Тесты там, где действительно больно</div>
+<div class="vis-d">31 тест на синхронизацию — участок, где ошибка означает потерянные данные</div>
+</div>
+</div>
+<div class="vis-item">
+<div class="vis-num">03</div>
+<div>
+<div class="vis-t">Доведено до устройства в руках</div>
+<div class="vis-d">Не демо на ноутбуке: собранный APK, установленный на планшет, найденные на нём баги и следующая сборка с исправлениями</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<footer>
+<div class="foot-name">Максим Писаренков</div>
+<div class="foot-sub">
+<a href="mailto:pisarenkovmaxim@gmail.com">pisarenkovmaxim@gmail.com</a> ·
+    <a href="../">все кейсы и резюме</a>
+</div>
+</footer>
+<script src="../assets/app.js?v=202608281556"></script>
+</body>
+</html>

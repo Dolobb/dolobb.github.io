@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Кейс — Telegram-бот выдачи топлива</title>
+<link href="../assets/style.css?v=202608281556" rel="stylesheet"/>
+</head>
+<body class="case-page">
+<nav>
+<a class="nav-brand" data-back="" href="../development/">← Назад</a>
+<ul class="nav-links">
+<li><a href="../">Максим Писаренков</a></li>
+</ul>
+</nav>
+<section id="fuelbot">
+<div class="wrap">
+<div class="sec-head">
+<span class="sec-tag">Разработка и AI</span>
+<div class="sec-line"></div>
+</div>
+<h2>Telegram-бот выдачи топлива</h2>
+<p style="color:var(--muted);margin:.65rem 0 0;font-size:.95rem">
+    Тот же рабочий процесс, что и в приложении для планшетов — но в интерфейсе Telegram
+  </p>
+
+<div class="sub-head" style="margin-top:0">Что умеет</div>
+<p class="mod-overview" style="margin-bottom:1.25rem">
+    Полный цикл работы водителя топливозаправщика: вход по PIN, открытие смены с фиксацией
+    остатка, выдача топлива с поиском техники по госномеру, приёмка, закрытие смены со сводкой.
+    Остаток в цистерне пересчитывается после каждой операции.
+  </p>
+<div class="how-box">
+<div class="how-row">
+<div class="how-step">Выдать топливо</div>
+<span class="how-arr">→</span>
+<div class="how-step">поиск ТС по номеру</div>
+<span class="how-arr">→</span>
+<div class="how-step">объём</div>
+<span class="how-arr">→</span>
+<div class="how-step">получатель</div>
+<span class="how-arr">→</span>
+<div class="how-step last">подтверждение</div>
+<div class="how-tools">
+        На каждом шаге — ветвление: неверный формат числа, объём больше остатка в цистерне,
+        по запросу ничего не найдено, смену закрыли, пока водитель вводил данные.
+      </div>
+</div>
+</div>
+
+<div class="sub-head">Как устроено</div>
+<div class="pot-list">
+<div class="pot-item">
+<div class="pot-num">01</div>
+<div>
+<div class="pot-title">Telegram не помнит, где находится пользователь</div>
+<div class="pot-desc">Каждое сообщение приходит само по себе, поэтому шаг диалога хранится явно — конечным автоматом. Одно и то же «120» означает остаток при старте смены, объём при выдаче или объём при приёмке, в зависимости от текущего шага.</div>
+</div>
+</div>
+<div class="pot-item">
+<div class="pot-num">02</div>
+<div>
+<div class="pot-title">Кнопки и текст — разные источники ввода</div>
+<div class="pot-desc">Нажатия inline-кнопок приходят отдельным типом события и отвечают за навигацию, текстовые сообщения дают данные. Кнопка ограничена 64 байтами полезной нагрузки, поэтому в ней едет только идентификатор, а введённые значения хранятся в состоянии диалога.</div>
+</div>
+</div>
+<div class="pot-item">
+<div class="pot-num">03</div>
+<div>
+<div class="pot-title">Бизнес-правила отделены от мессенджера</div>
+<div class="pot-desc">Проверки объёма, пересчёт остатка и правила смены не знают про Telegram вообще. За счёт этого они покрыты обычными тестами, а сам бот можно перенести на другой интерфейс, не переписывая логику.</div>
+</div>
+</div>
+</div>
+
+<div class="sub-head">Технологии</div>
+<div class="tech-chips">
+<div class="chip"><div class="dot" style="background:#58a6ff"></div>Node.js · TypeScript</div>
+<div class="chip"><div class="dot" style="background:#3fb950"></div>grammY</div>
+<div class="chip"><div class="dot" style="background:#d29922"></div>SQLite</div>
+<div class="chip"><div class="dot" style="background:#bc8cff"></div>Inline-клавиатуры</div>
+<div class="chip"><div class="dot" style="background:#8b949e"></div>Конечный автомат</div>
+<div class="chip"><div class="dot" style="background:#8b949e"></div>Автотесты</div>
+</div>
+</div>
+</section>
+<footer>
+<div class="foot-name">Максим Писаренков</div>
+<div class="foot-sub">
+<a href="mailto:pisarenkovmaxim@gmail.com">pisarenkovmaxim@gmail.com</a> ·
+    <a href="../">все кейсы и резюме</a>
+</div>
+</footer>
+<script src="../assets/app.js?v=202608281556"></script>
+</body>
+</html>

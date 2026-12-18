@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Кейс — Платформа мониторинга автопарка</title>
+<link href="../assets/style.css?v=202608281556" rel="stylesheet"/>
+</head>
+<body class="case-page">
+<nav>
+<a class="nav-brand" data-back="" href="../development/">← Назад</a>
+<ul class="nav-links">
+<li><a href="../">Максим Писаренков</a></li>
+</ul>
+</nav>
+<section id="product">
+<div class="wrap">
+<div class="sec-head">
+<span class="sec-tag">Разработка и AI</span>
+<div class="sec-line"></div>
+</div>
+<h2>Платформа мониторинга автопарка</h2>
+<p style="color:var(--muted);margin:.65rem 0 0;font-size:.95rem">Веб-приложение из шести сервисов · спроектировано и доведено до эксплуатации одним человеком · 2025–2026</p>
+<div class="ctx-note">
+    Разработка велась в связке с AI-агентами: <strong>около 80% кода написано ими</strong>,
+    архитектура, декомпозиция задач и ревью — мои. Ниже — что получилось и как был устроен процесс.
+  </div>
+<div class="sub-head">Что построено</div>
+<div class="mods-grid">
+<div class="mod-card">
+<div class="mod-ico">🚛</div>
+<div class="mod-name">Самосвалы</div>
+<div class="mod-desc">Рейсы, дашборд реального времени, таблица по каждой единице техники, выгрузка Excel одной кнопкой</div>
+</div>
+<div class="mod-card">
+<div class="mod-ico">🚜</div>
+<div class="mod-name">Тягачи</div>
+<div class="mod-desc">Маршруты на карте, контроль заявок по каждому выезду, история путевых листов, автоотчёты</div>
+</div>
+<div class="mod-card">
+<div class="mod-ico">📍</div>
+<div class="mod-name">Аналитика объектов</div>
+<div class="mod-desc">Сводный дашборд КИП по объектам, все типы техники в одном экране, гео-визуализация зон</div>
+</div>
+<div class="mod-card">
+<div class="mod-ico">📄</div>
+<div class="mod-name">Конструктор отчётов</div>
+<div class="mod-desc">Визуальный конструктор с фильтрами по объекту, дате, типу техники; выгрузка в Excel</div>
+</div>
+<div class="mod-card">
+<div class="mod-ico">📈</div>
+<div class="mod-name">КИП техники</div>
+<div class="mod-desc">Коэффициент использования парка по каждой единице, сравнение объектов и смен</div>
+</div>
+<div class="mod-card" style="border-color:var(--adim)">
+<div class="mod-ico">🤖</div>
+<div class="mod-name" style="color:var(--accent)">AI Отчёты</div>
+<div class="mod-desc">Claude Haiku + 8 SQL-инструментов — ответы на вопросы о данных платформы на естественном языке</div>
+</div>
+</div>
+
+<div class="sub-head">Как устроена разработка</div>
+<p class="mod-overview" style="margin-bottom:1.25rem">
+    Платформу такого объёма один человек не напишет вручную за разумный срок. Основной объём кода
+    писали AI-агенты, а моя работа — выстроить процесс, в котором их результат можно контролировать:
+    архитектура, декомпозиция задач, документация как источник контекста и обязательное ревью
+    перед тем, как код попадёт в продакшн.
+  </p>
+<div class="pot-list">
+<div class="pot-item">
+<div class="pot-num">01</div>
+<div>
+<div class="pot-title">Документация как контекст для агентов</div>
+<div class="pot-desc">Архитектурные решения, схемы баз данных, ключевые алгоритмы и разбор решённых проблем ведутся в отдельной базе знаний в Obsidian. Агент читает её перед задачей вместо повторного изучения исходников. В репозитории — инструкции по проекту и навигационный справочник: сервисы, порты, типовые сценарии доработки.</div>
+</div>
+</div>
+<div class="pot-item">
+<div class="pot-num">02</div>
+<div>
+<div class="pot-title">Подключение базы знаний к агентам через MCP</div>
+<div class="pot-desc">Настроен MCP-сервер: агент обращается к базе знаний напрямую, поиском по заметкам. Контекст задачи собирается из актуальной документации, без ручного переноса текста в диалог.</div>
+</div>
+</div>
+<div class="pot-item">
+<div class="pot-num">03</div>
+<div>
+<div class="pot-title">Разделение задач между агентами</div>
+<div class="pot-desc">Задачи распределяются по типу работы: планирование и декомпозиция, написание кода, ревью. Под каждую роль — своя модель, у каждой задачи заданы границы и критерий готовности. Я формулирую задачу, задаю архитектурные рамки и проверяю результат — ответственность за то, что уходит в продакшн, остаётся на мне.</div>
+</div>
+</div>
+<div class="pot-item">
+<div class="pot-num">04</div>
+<div>
+<div class="pot-title">Проектирование интерфейса</div>
+<div class="pot-desc">Экраны и компоненты прорабатываются в Claude Design и оттуда переносятся в код. Дальнейшие правки вёрстки и состояний вносятся точечно, по конкретному компоненту.</div>
+</div>
+</div>
+</div>
+
+<div class="sub-head">Измеримые результаты</div>
+<div class="metrics-row">
+<div class="metric">
+<div class="metric-val blue">×60</div>
+<div class="metric-lbl">Быстрее отчётность</div>
+<div class="metric-sub">30 мин вручную → 30 сек в интерфейсе</div>
+</div>
+<div class="metric">
+<div class="metric-val green">100%</div>
+<div class="metric-lbl">Покрытие контролем заявок</div>
+<div class="metric-sub">Каждый выезд — вместо случайного</div>
+</div>
+<div class="metric">
+<div class="metric-val orange">0 мин</div>
+<div class="metric-lbl">Задержка данных с объекта</div>
+<div class="metric-sub">Реакция в моменте, не по итогам дня</div>
+</div>
+<div class="metric">
+<div class="metric-val purple">200+</div>
+<div class="metric-lbl">Единиц техники</div>
+<div class="metric-sub">В одном дашборде без ручной сводки</div>
+</div>
+</div>
+</div>
+</section>
+<footer>
+<div class="foot-name">Максим Писаренков</div>
+<div class="foot-sub">
+<a href="mailto:pisarenkovmaxim@gmail.com">pisarenkovmaxim@gmail.com</a> ·
+    <a href="../">все кейсы и резюме</a>
+</div>
+</footer>
+<script src="../assets/app.js?v=202608281556"></script>
+</body>
+</html>
